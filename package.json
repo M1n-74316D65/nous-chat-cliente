@@ -1,0 +1,21 @@
+{
+  "name": "nous-chat-desktop",
+  "version": "1.0.0",
+  "description": "Desktop wrapper for Nous Chat",
+  "type": "module",
+  "scripts": {
+    "dev": "bun x vite",
+    "build": "bun x vite build",
+    "preview": "bun x vite preview",
+    "tauri": "bun x tauri",
+    "tauri:dev": "bun x tauri dev",
+    "tauri:build": "bun x tauri build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "vite": "^5.0.0"
+  }
+}

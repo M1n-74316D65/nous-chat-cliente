@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nous Chat</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09090b;
+      --panel: rgba(17, 17, 20, 0.92);
+      --panel-2: rgba(23, 23, 28, 0.9);
+      --panel-3: rgba(37, 37, 45, 0.88);
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.18);
+      --success: #34d399;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+      --titlebar-height: 58px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(249, 115, 22, 0.15), transparent 28%),
+        radial-gradient(circle at top right, rgba(59, 130, 246, 0.12), transparent 24%),
+        linear-gradient(180deg, #101014 0%, #09090b 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      padding: 14px;
+    }
+
+    .app-shell {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-rows: var(--titlebar-height) 1fr;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .titlebar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(26, 26, 31, 0.98), rgba(15, 15, 18, 0.94));
+      border-bottom: 1px solid var(--line);
+      min-height: var(--titlebar-height);
+    }
+
+    .titlebar-main {
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 14px 0 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      box-shadow: 0 0 0 6px var(--accent-soft);
+      flex: 0 0 auto;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .address-pill {
+      min-width: 0;
+      margin-left: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .titlebar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border-left: 1px solid var(--line);
+      height: 100%;
+    }
+
+    .action-group,
+    .window-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .titlebar-button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      height: 34px;
+      min-width: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: default;
+      transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+
+    .titlebar-button:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--line-strong);
+    }
+
+    .titlebar-button:active {
+      transform: translateY(1px);
+    }
+
+    .titlebar-button svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+    }
+
+    .titlebar-button.labelled {
+      padding: 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .titlebar-button.close:hover {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+
+    .content {
+      position: relative;
+      background: linear-gradient(180deg, rgba(9, 9, 11, 0.98), rgba(12, 12, 14, 0.98));
+    }
+
+    .frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #09090b;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(180deg, rgba(10, 10, 12, 0.92), rgba(8, 8, 10, 0.96));
+      transition: opacity 220ms ease, visibility 220ms ease;
+      z-index: 2;
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .overlay-card {
+      width: min(540px, calc(100% - 48px));
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--panel-2), rgba(16, 16, 20, 0.95));
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--success);
+      box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.12);
+    }
+
+    .overlay-title {
+      font-size: 28px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .overlay-copy {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-top-color: var(--accent);
+      animation: spin 1s linear infinite;
+      flex: 0 0 auto;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--success);
+      box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.12);
+      flex: 0 0 auto;
+      display: none;
+    }
+
+    .status-row.ready .spinner {
+      display: none;
+    }
+
+    .status-row.ready .status-dot {
+      display: block;
+    }
+
+    .overlay-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cta {
+      appearance: none;
+      border-radius: 12px;
+      cursor: default;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 16px;
+      transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+    }
+
+    .cta:active {
+      transform: translateY(1px);
+    }
+
+    .cta.primary {
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      background: linear-gradient(180deg, rgba(249, 115, 22, 0.26), rgba(234, 88, 12, 0.18));
+      color: #fff;
+    }
+
+    .cta.secondary {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+    }
+
+    .helper {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    [data-tauri-drag-region] {
+      cursor: default;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 920px) {
+      body {
+        padding: 0;
+      }
+
+      .app-shell {
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+      }
+
+      .titlebar {
+        grid-template-columns: 1fr;
+      }
+
+      .titlebar-actions {
+        justify-content: space-between;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 10px 12px;
+      }
+
+      .address-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="titlebar">
+      <div class="titlebar-main" data-tauri-drag-region>
+        <div class="brand" data-tauri-drag-region>
+          <div class="brand-mark"></div>
+          <div class="brand-copy">
+            <div class="brand-title">Nous Chat</div>
+            <div class="brand-subtitle">Desktop wrapper with global launcher</div>
+          </div>
+        </div>
+        <div class="address-pill" data-tauri-drag-region>chat.nousresearch.com</div>
+      </div>
+
+      <div class="titlebar-actions">
+        <div class="action-group">
+          <button id="openExternal" class="titlebar-button labelled" type="button" title="Open in browser">
+            Browser
+          </button>
+          <button id="reloadFrame" class="titlebar-button" type="button" title="Reload chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+              <path d="M20 11a8 8 0 1 0 2 5.3"/>
+              <path d="M20 4v7h-7"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="window-controls">
+          <button id="minimizeWindow" class="titlebar-button" type="button" title="Minimize">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+              <path d="M5 12h14"/>
+            </svg>
+          </button>
+          <button id="toggleMaximize" class="titlebar-button" type="button" title="Maximize">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+              <rect x="5" y="5" width="14" height="14" rx="2"/>
+            </svg>
+          </button>
+          <button id="closeWindow" class="titlebar-button close" type="button" title="Hide to tray">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+              <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <iframe
+        id="chatFrame"
+        class="frame"
+        title="Nous Chat"
+        src="https://chat.nousresearch.com/"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+
+      <section id="overlay" class="overlay">
+        <div class="overlay-card">
+          <div class="eyebrow">Desktop Shell</div>
+          <h1 class="overlay-title">A cleaner desktop surface for Nous Chat.</h1>
+          <p class="overlay-copy">
+            The wrapper is loading the web app inside a local desktop shell so we can own the title bar,
+            controls, and launch behavior. If the remote site refuses to embed, you can still jump out to the browser.
+          </p>
+
+          <div id="statusRow" class="status-row">
+            <div class="spinner"></div>
+            <div class="status-dot"></div>
+            <span id="statusText">Connecting to chat.nousresearch.com…</span>
+          </div>
+
+          <div class="overlay-actions">
+            <button id="overlayOpenExternal" class="cta primary" type="button">Open in browser</button>
+            <button id="overlayRetry" class="cta secondary" type="button">Retry embed</button>
+          </div>
+
+          <p class="helper">
+            Hotkey: <strong>Option+Space</strong> on macOS, <strong>Alt+Space</strong> on Windows/Linux.
+            Closing the window hides the app to tray instead of quitting.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { invoke } from '@tauri-apps/api/core';
+    import { getCurrentWindow } from '@tauri-apps/api/window';
+
+    const CHAT_URL = 'https://chat.nousresearch.com/';
+    const appWindow = getCurrentWindow();
+
+    const iframe = document.getElementById('chatFrame');
+    const overlay = document.getElementById('overlay');
+    const statusRow = document.getElementById('statusRow');
+    const statusText = document.getElementById('statusText');
+    const maximizeButton = document.getElementById('toggleMaximize');
+
+    let fallbackTimer;
+    let ready = false;
+
+    async function syncMaximizeState() {
+      const isMaximized = await appWindow.isMaximized();
+      maximizeButton.title = isMaximized ? 'Restore' : 'Maximize';
+      maximizeButton.innerHTML = isMaximized
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 9h10v10H9z"/><path d="M5 15V5h10"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
+    }
+
+    function setStatus(message, isReady = false) {
+      statusText.textContent = message;
+      statusRow.classList.toggle('ready', isReady);
+    }
+
+    function armFallbackTimer() {
+      clearTimeout(fallbackTimer);
+      fallbackTimer = window.setTimeout(() => {
+        if (!ready) {
+          setStatus('Embedding is taking longer than expected. The site may require a browser challenge.', false);
+        }
+      }, 9000);
+    }
+
+    function hideOverlaySoon() {
+      window.setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 280);
+    }
+
+    function reloadFrame() {
+      ready = false;
+      overlay.classList.remove('hidden');
+      setStatus('Reconnecting to chat.nousresearch.com…', false);
+      armFallbackTimer();
+      iframe.src = CHAT_URL;
+    }
+
+    async function openExternal() {
+      await invoke('open_chat_external');
+    }
+
+    document.getElementById('minimizeWindow').addEventListener('click', () => appWindow.minimize());
+    document.getElementById('toggleMaximize').addEventListener('click', async () => {
+      await appWindow.toggleMaximize();
+      await syncMaximizeState();
+    });
+    document.getElementById('closeWindow').addEventListener('click', () => appWindow.close());
+
+    document.getElementById('reloadFrame').addEventListener('click', reloadFrame);
+    document.getElementById('overlayRetry').addEventListener('click', reloadFrame);
+    document.getElementById('openExternal').addEventListener('click', openExternal);
+    document.getElementById('overlayOpenExternal').addEventListener('click', openExternal);
+
+    iframe.addEventListener('load', () => {
+      ready = true;
+      clearTimeout(fallbackTimer);
+      setStatus('Connected. Loading the chat surface…', true);
+      hideOverlaySoon();
+    });
+
+    window.addEventListener('resize', syncMaximizeState);
+
+    syncMaximizeState();
+    armFallbackTimer();
+  </script>
+</body>
+</html>
