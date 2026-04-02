@@ -341,6 +341,219 @@
       cursor: default;
     }
 
+    /* Settings Modal */
+    .settings-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 200ms ease, visibility 200ms ease;
+    }
+
+    .settings-overlay.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .settings-panel {
+      width: min(480px, calc(100% - 48px));
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      background: linear-gradient(180deg, var(--panel-2), rgba(16, 16, 20, 0.98));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .settings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .settings-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .settings-close {
+      appearance: none;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: default;
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .settings-close:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .settings-close svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .settings-section {
+      margin-bottom: 24px;
+    }
+
+    .settings-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .settings-section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .setting-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .setting-label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .setting-control {
+      flex-shrink: 0;
+    }
+
+    /* Toggle Switch */
+    .toggle {
+      appearance: none;
+      width: 44px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      position: relative;
+      cursor: default;
+      transition: background 140ms ease;
+    }
+
+    .toggle::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: transform 140ms ease;
+    }
+
+    .toggle:checked {
+      background: var(--accent);
+    }
+
+    .toggle:checked::after {
+      transform: translateX(20px);
+    }
+
+    /* Select Dropdown */
+    .setting-select {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 36px 10px 14px;
+      color: var(--text);
+      font-size: 13px;
+      cursor: default;
+      min-width: 180px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+
+    .setting-select:hover {
+      border-color: var(--line-strong);
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .setting-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .settings-footer {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .settings-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: default;
+      transition: background 140ms ease, border-color 140ms ease;
+      flex: 1;
+    }
+
+    .settings-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--line-strong);
+    }
+
+    .settings-btn.primary {
+      background: linear-gradient(180deg, rgba(249, 115, 22, 0.26), rgba(234, 88, 12, 0.18));
+      border-color: rgba(249, 115, 22, 0.4);
+      color: #fff;
+    }
+
+    .settings-btn.primary:hover {
+      background: linear-gradient(180deg, rgba(249, 115, 22, 0.32), rgba(234, 88, 12, 0.24));
+    }
+
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
@@ -389,6 +602,12 @@
 
       <div class="titlebar-actions">
         <div class="action-group">
+          <button id="openSettings" class="titlebar-button" type="button" title="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 1v6m0 6v6m4.22-10.22l4.24-4.24M6.34 17.66l-4.24 4.24M23 12h-6m-6 0H1m20.07 4.93l-4.24-4.24M6.34 6.34L2.1 2.1"/>
+            </svg>
+          </button>
           <button id="openExternal" class="titlebar-button labelled" type="button" title="Open in browser">
             Browser
           </button>
@@ -456,6 +675,78 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsOverlay" class="settings-overlay">
+    <div class="settings-panel">
+      <div class="settings-header">
+        <h2 class="settings-title">Settings</h2>
+        <button id="closeSettings" class="settings-close" type="button" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">Global Hotkey</div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Shortcut</div>
+            <div class="setting-desc">Press this key combination to show/hide the window</div>
+          </div>
+          <div class="setting-control">
+            <select id="hotkeySelect" class="setting-select">
+              <option value="option_space">Option+Space / Alt+Space</option>
+              <option value="f12">F12</option>
+              <option value="cmd_shift_space">Cmd+Shift+Space / Ctrl+Shift+Space</option>
+              <option value="cmd_option_c">Cmd+Option+C / Ctrl+Alt+C</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">Window Behavior</div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Hide on blur</div>
+            <div class="setting-desc">Automatically hide when clicking outside the window</div>
+          </div>
+          <div class="setting-control">
+            <input id="hideOnBlur" class="toggle" type="checkbox">
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Remember window position</div>
+            <div class="setting-desc">Restore last window position on startup</div>
+          </div>
+          <div class="setting-control">
+            <input id="rememberPosition" class="toggle" type="checkbox" checked>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">System</div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Start on login</div>
+            <div class="setting-desc">Launch automatically when you log in</div>
+          </div>
+          <div class="setting-control">
+            <input id="startOnLogin" class="toggle" type="checkbox">
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-footer">
+        <button id="resetSettings" class="settings-btn" type="button">Reset to Defaults</button>
+        <button id="saveSettings" class="settings-btn primary" type="button">Save Changes</button>
+      </div>
+    </div>
   </div>
 
   <script type="module">
@@ -537,6 +828,110 @@
 
     syncMaximizeState();
     armFallbackTimer();
+
+    // Settings functionality
+    const settingsOverlay = document.getElementById('settingsOverlay');
+    const hotkeySelect = document.getElementById('hotkeySelect');
+    const hideOnBlurToggle = document.getElementById('hideOnBlur');
+    const rememberPositionToggle = document.getElementById('rememberPosition');
+    const startOnLoginToggle = document.getElementById('startOnLogin');
+    let currentSettings = {};
+
+    // Load settings on startup
+    async function loadSettings() {
+      try {
+        currentSettings = await invoke('get_settings');
+        hotkeySelect.value = currentSettings.hotkey_preset;
+        hideOnBlurToggle.checked = currentSettings.hide_on_blur;
+        rememberPositionToggle.checked = currentSettings.remember_window_position;
+        startOnLoginToggle.checked = currentSettings.start_on_login;
+      } catch (e) {
+        console.error('Failed to load settings:', e);
+      }
+    }
+
+    function showSettings() {
+      settingsOverlay.classList.add('visible');
+    }
+
+    function hideSettings() {
+      settingsOverlay.classList.remove('visible');
+    }
+
+    async function saveSettings() {
+      const newSettings = {
+        hotkey_preset: hotkeySelect.value,
+        hide_on_blur: hideOnBlurToggle.checked,
+        remember_window_position: rememberPositionToggle.checked,
+        start_on_login: startOnLoginToggle.checked
+      };
+
+      try {
+        await invoke('save_settings', { settings: newSettings });
+        currentSettings = newSettings;
+        hideSettings();
+      } catch (e) {
+        console.error('Failed to save settings:', e);
+        alert('Failed to save settings: ' + e);
+      }
+    }
+
+    function resetSettings() {
+      hotkeySelect.value = 'option_space';
+      hideOnBlurToggle.checked = false;
+      rememberPositionToggle.checked = true;
+      startOnLoginToggle.checked = false;
+    }
+
+    // Settings event listeners
+    document.getElementById('openSettings').addEventListener('click', showSettings);
+    document.getElementById('closeSettings').addEventListener('click', hideSettings);
+    document.getElementById('saveSettings').addEventListener('click', saveSettings);
+    document.getElementById('resetSettings').addEventListener('click', resetSettings);
+
+    // Close settings on overlay click
+    settingsOverlay.addEventListener('click', (e) => {
+      if (e.target === settingsOverlay) hideSettings();
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', async (e) => {
+      const isMac = navigator.platform.toLowerCase().includes('mac');
+      const cmdKey = isMac ? e.metaKey : e.ctrlKey;
+
+      // Cmd/Ctrl + , → Open settings
+      if (cmdKey && e.key === ',') {
+        e.preventDefault();
+        showSettings();
+      }
+
+      // Cmd/Ctrl + R → Reload frame
+      if (cmdKey && e.key === 'r') {
+        e.preventDefault();
+        reloadFrame();
+      }
+
+      // Cmd/Ctrl + W → Hide window
+      if (cmdKey && e.key === 'w') {
+        e.preventDefault();
+        await appWindow.close();
+      }
+
+      // Escape → Close settings or hide window
+      if (e.key === 'Escape') {
+        if (settingsOverlay.classList.contains('visible')) {
+          hideSettings();
+        } else {
+          await appWindow.close();
+        }
+      }
+    });
+
+    // Listen for show-settings event from tray
+    window.addEventListener('show-settings', showSettings);
+
+    // Load settings
+    loadSettings();
   </script>
 </body>
 </html>
