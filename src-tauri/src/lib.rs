@@ -6,7 +6,9 @@ use tauri::{
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 use tauri_plugin_shell::ShellExt;
 
+mod cache;
 mod settings;
+use cache::{clear_session_cache, get_session_cache, save_session_cache};
 use settings::{get_settings, save_settings, HotkeyPreset, Settings, SettingsManager};
 
 const CHAT_URL: &str = "https://chat.nousresearch.com/";
@@ -123,7 +125,10 @@ pub fn run() {
             open_chat_external,
             get_settings,
             save_settings,
-            update_hotkey
+            update_hotkey,
+            get_session_cache,
+            save_session_cache,
+            clear_session_cache
         ])
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .plugin(tauri_plugin_notification::init())

@@ -90,6 +90,13 @@ pub struct Settings {
     pub start_on_login: bool,
     /// Window position and size persistence
     pub remember_window_position: bool,
+    /// Cache session data for faster reconnects
+    #[serde(default = "default_true")]
+    pub session_cache_enabled: bool,
+}
+
+fn default_true() -> bool {
+    true
 }
 
 impl Default for Settings {
@@ -99,6 +106,7 @@ impl Default for Settings {
             hide_on_blur: false,
             start_on_login: false,
             remember_window_position: true,
+            session_cache_enabled: true,
         }
     }
 }
